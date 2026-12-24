@@ -1,0 +1,12 @@
+# Ensure consistent line endings across Windows and Linux
+* text=auto
+
+# Keep POSIX shell scripts strictly LF so Linux sh/valgrind never hits CRLF errors
+*.sh text eol=lf
+
+# Keep Windows batch and resource files CRLF
+*.bat text eol=crlf
+*.rc  text eol=crlf
+
+# Binary files
+*.bin binary

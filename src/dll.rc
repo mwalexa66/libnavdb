@@ -1,0 +1,37 @@
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+1 VERSIONINFO
+FILEVERSION 0,0,0,1
+PRODUCTVERSION 0,0,0,1
+FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+FILEFLAGS VS_FF_DEBUG
+#else
+FILEFLAGS 0x0L
+#endif
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904E4"
+    {
+      VALUE "CompanyName", "Dogging God in Thailand"
+      VALUE "FileDescription", "AIRAC Navigation Database Library (Dynamic Linked Library)"
+      VALUE "FileVersion", "0.0.0.1"
+      VALUE "InternalName", "libnavdb"
+      VALUE "LegalCopyright", "(C) 1989-2026 A. Antonini (Dogging God in Thailand)"
+      VALUE "LegalTrademarks", ""
+      VALUE "OriginalFilename", "libnavdb.dll"
+      VALUE "ProductName", "Libnavdb AIRAC Navigation Database Library (MIT OpenSource)"
+      VALUE "ProductVersion", "0.0.0.1"
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x0409, 1252
+  }
+}

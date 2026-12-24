@@ -1,0 +1,75 @@
+# =============================================================================
+# libnavdb (.gitignore)
+# =============================================================================
+
+# Proprietary AIRAC navigation datasets (Navigraph / Jeppesen - NEVER commit)
+navdata/
+
+# Build outputs & intermediate object/resource files
+build/
+.vs/
+msvc/bin/
+msvc/obj/
+msvc/x64/
+msvc/Win32/
+msvc/Debug/
+msvc/Release/
+*.o
+*.obj
+*.gch
+*.pch
+*.res
+*.dcu
+*.dcp
+*.bpl
+*.rsm
+*.map
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.suo
+*.user
+*.local
+*.identcache
+
+# Compiled Windows executables & shared/static libraries
+*.exe
+*.dll
+!Makefile.dll
+*.so
+!Makefile.so
+*.so.*
+*.dylib
+*.a
+lib/*.dll
+lib/*.a
+lib/*.def
+lib/*.so
+lib/*.so.*
+
+# Generated Doxygen HTML/LaTeX/RTF documentation (keep Doxyfile & mainpage.md)
+help/html/
+help/latex/
+help/rtf/
+help/xml/
+help/man/
+
+# Linux compiled sample binaries (extensionless ELF executables)
+samples/sample_*
+!samples/sample_*.c
+!samples/sample_*.h
+!samples/sample_*.txt
+!samples/sample_*.bat
+!samples/sample_*.sh
+
+# Temporary test outputs, logs, and OS/IDE noise
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.layout
+*.dev.bak

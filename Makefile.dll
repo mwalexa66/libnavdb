@@ -1,0 +1,112 @@
+# =============================================================================
+# Makefile.dll - Build libnavdb Windows DLL, .def export file, and import lib
+#
+# Links dynamically against libdglib ($(DGLIB_DIR)/lib/libdglib.dll.a) so the
+# host application, libdglib.dll, and libnavdb.dll share one allocator and one
+# slab-pool instance.
+#
+# Usage:
+#   mingw32-make -f Makefile.dll                 (default: release)
+#   mingw32-make -f Makefile.dll release         (optimized, stripped DLL)
+#   mingw32-make -f Makefile.dll debug           (full debug info, unstripped)
+#   mingw32-make -f Makefile.dll BUILD=debug
+#   mingw32-make -f Makefile.dll clean           (remove objects & outputs)
+#   mingw32-make -f Makefile.dll rebuild         (clean + build)
+#   mingw32-make -f Makefile.dll help
+#
+# Outputs:
+#   lib/libnavdb.dll        Shared library (DLL)
+#   lib/libnavdb_def.def    Exported symbols definition file
+#   lib/libnavdb.dll.a      MinGW import library
+# =============================================================================
+
+ifeq ($(origin CC), default)
+    CC = gcc
+endif
+WINDRES ?= windres
+
+BUILD     ?= release
+DGLIB_DIR ?= ../cdata
+DGLIB_INC  = $(DGLIB_DIR)/src
+DGLIB_LIB  = $(DGLIB_DIR)/lib
+
+SRC_DIR  = src
+LIB_DIR  = lib
+OBJ_ROOT = build/dll
+OBJ_DIR  = $(OBJ_ROOT)/$(BUILD)
+
+TARGET_DLL    = $(LIB_DIR)/libnavdb.dll
+TARGET_DEF    = $(LIB_DIR)/libnavdb_def.def
+TARGET_IMPLIB = $(LIB_DIR)/libnavdb.dll.a
+
+RC_SRC = $(SRC_DIR)/dll.rc
+RC_OBJ = $(OBJ_DIR)/dll.res
+
+# Core libnavdb modules
+LIB_SRCS = \
+	$(SRC_DIR)/version.c \
+	$(SRC_DIR)/navdb_cycle.c
+
+DLL_SRCS = $(SRC_DIR)/dllmain.c $(LIB_SRCS)
+OBJS     = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(DLL_SRCS))
+
+BASE_CFLAGS = -ansi -pedantic -Wall -Wextra -Werror -I$(SRC_DIR) -I$(DGLIB_INC) -DBUILDING_NAVDB_DLL=1
+BASE_LIBS   = $(DGLIB_LIB)/libdglib.dll.a -static-libgcc -lm
+
+ifeq ($(BUILD),debug)
+    CFLAGS  = $(BASE_CFLAGS) -g3 -O0 -DDEBUG
+    LDFLAGS = -shared -Wl,--output-def,$(TARGET_DEF),--out-implib,$(TARGET_IMPLIB),--add-stdcall-alias
+else ifeq ($(BUILD),release)
+    CFLAGS  = $(BASE_CFLAGS) -O2 -DNDEBUG
+    LDFLAGS = -shared -s -Wl,--output-def,$(TARGET_DEF),--out-implib,$(TARGET_IMPLIB),--add-stdcall-alias
+else
+    $(error Invalid BUILD='$(BUILD)'. Use BUILD=release or BUILD=debug)
+endif
+
+ifeq ($(OS),Windows_NT)
+    MKDIR_P = if not exist "$(subst /,\,$(1))" mkdir "$(subst /,\,$(1))"
+    RM_F    = if exist "$(subst /,\,$(1))" del /Q /F "$(subst /,\,$(1))"
+    RM_RF   = if exist "$(subst /,\,$(1))" rmdir /S /Q "$(subst /,\,$(1))"
+else
+    MKDIR_P = mkdir -p "$(1)"
+    RM_F    = rm -f "$(1)"
+    RM_RF   = rm -rf "$(1)"
+endif
+
+.PHONY: all release debug clean rebuild help
+
+all: $(TARGET_DLL)
+
+release:
+	$(MAKE) -f Makefile.dll BUILD=release DGLIB_DIR=$(DGLIB_DIR) all
+
+debug:
+	$(MAKE) -f Makefile.dll BUILD=debug DGLIB_DIR=$(DGLIB_DIR) all
+
+$(TARGET_DLL): $(OBJS) $(RC_OBJ)
+	@$(call MKDIR_P,$(LIB_DIR))
+	$(CC) $(LDFLAGS) $(OBJS) $(RC_OBJ) -o $@ $(BASE_LIBS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@$(call MKDIR_P,$(OBJ_DIR))
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(RC_OBJ): $(RC_SRC)
+	@$(call MKDIR_P,$(OBJ_DIR))
+	$(WINDRES) -i $< --input-format=rc -o $@ -O coff
+
+clean:
+	@$(call RM_RF,$(OBJ_ROOT))
+	@$(call RM_F,$(TARGET_DLL))
+	@$(call RM_F,$(TARGET_DEF))
+	@$(call RM_F,$(TARGET_IMPLIB))
+
+rebuild: clean all
+
+help:
+	@echo Targets for Makefile.dll:
+	@echo   all      Build DLL using BUILD=release or BUILD=debug (default: release)
+	@echo   release  Build optimized stripped DLL into $(TARGET_DLL)
+	@echo   debug    Build debug DLL (-g3 -O0) into $(TARGET_DLL)
+	@echo   clean    Remove build objects, DLL, DEF, and import library
+	@echo   rebuild  Clean and rebuild
