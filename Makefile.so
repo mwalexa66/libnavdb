@@ -14,8 +14,8 @@
 #   make -f Makefile.so help
 #
 # Outputs:
-#   lib/libnavdb.so.0.0.0.1             Versioned shared library
-#   lib/libnavdb.so.0                   SONAME symlink
+#   lib/libnavdb.so.1.0.0.0             Versioned shared library
+#   lib/libnavdb.so.1                   SONAME symlink
 #   lib/libnavdb.so                     Linker symlink
 # =============================================================================
 
@@ -24,12 +24,13 @@ ifeq ($(origin CC), default)
 endif
 
 BUILD     ?= release
+USE_CURL  ?= 0
 DGLIB_DIR ?= ../cdata
 DGLIB_INC  = $(DGLIB_DIR)/src
 DGLIB_LIB  = $(DGLIB_DIR)/lib
 
-LIB_VER_MAJOR = 0
-LIB_VER_FULL  = 0.0.0.1
+LIB_VER_MAJOR = 1
+LIB_VER_FULL  = 1.0.0.0
 
 SRC_DIR  = src
 LIB_DIR  = lib
@@ -43,12 +44,25 @@ TARGET_SO        = $(LIB_DIR)/libnavdb.so
 # Core libnavdb modules (excludes Windows dllmain.c and dll.rc)
 LIB_SRCS = \
 	$(SRC_DIR)/version.c \
-	$(SRC_DIR)/navdb_cycle.c
+	$(SRC_DIR)/navdb_core.c \
+	$(SRC_DIR)/navdb_cycle.c \
+	$(SRC_DIR)/navdb_navaid.c \
+	$(SRC_DIR)/navdb_int.c \
+	$(SRC_DIR)/navdb_awy.c \
+	$(SRC_DIR)/navdb_apt.c \
+	$(SRC_DIR)/navdb_proc.c \
+	$(SRC_DIR)/navdb_msa.c \
+	$(SRC_DIR)/navdb_fpl.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(LIB_SRCS))
 
 BASE_CFLAGS = -ansi -pedantic -Wall -Wextra -Werror -I$(SRC_DIR) -I$(DGLIB_INC) -fPIC -fvisibility=hidden -DBUILDING_NAVDB_SO=1
 BASE_LIBS   = -L$(DGLIB_LIB) -ldglib -lm -lpthread
+
+ifeq ($(USE_CURL),1)
+    BASE_CFLAGS += -DNAVDB_HAVE_CURL=1
+    BASE_LIBS   += -lcurl
+endif
 
 ifeq ($(BUILD),debug)
     CFLAGS  = $(BASE_CFLAGS) -g3 -O0 -DDEBUG

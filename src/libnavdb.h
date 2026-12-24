@@ -118,6 +118,14 @@
 
 /* Public libnavdb module headers */
 #include "version.h"
+#include "navdb_core.h"
 #include "navdb_cycle.h"
+#include "navdb_navaid.h"
+#include "navdb_int.h"
+#include "navdb_awy.h"
+#include "navdb_apt.h"
+#include "navdb_proc.h"
+#include "navdb_msa.h"
+#include "navdb_fpl.h"
 
 #endif /* LIBNAVDB_H */

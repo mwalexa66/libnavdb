@@ -143,12 +143,28 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\src\version.c" />
+    <ClCompile Include="..\src\navdb_core.c" />
     <ClCompile Include="..\src\navdb_cycle.c" />
+    <ClCompile Include="..\src\navdb_navaid.c" />
+    <ClCompile Include="..\src\navdb_int.c" />
+    <ClCompile Include="..\src\navdb_awy.c" />
+    <ClCompile Include="..\src\navdb_apt.c" />
+    <ClCompile Include="..\src\navdb_proc.c" />
+    <ClCompile Include="..\src\navdb_msa.c" />
+    <ClCompile Include="..\src\navdb_fpl.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\libnavdb.h" />
     <ClInclude Include="..\src\version.h" />
+    <ClInclude Include="..\src\navdb_core.h" />
     <ClInclude Include="..\src\navdb_cycle.h" />
+    <ClInclude Include="..\src\navdb_navaid.h" />
+    <ClInclude Include="..\src\navdb_int.h" />
+    <ClInclude Include="..\src\navdb_awy.h" />
+    <ClInclude Include="..\src\navdb_apt.h" />
+    <ClInclude Include="..\src\navdb_proc.h" />
+    <ClInclude Include="..\src\navdb_msa.h" />
+    <ClInclude Include="..\src\navdb_fpl.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

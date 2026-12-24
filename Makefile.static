@@ -40,7 +40,15 @@ TARGET_LIB = $(LIB_DIR)/libnavdb_static.a
 # Core libnavdb modules (excludes dllmain.c and dll.rc)
 LIB_SRCS = \
 	$(SRC_DIR)/version.c \
-	$(SRC_DIR)/navdb_cycle.c
+	$(SRC_DIR)/navdb_core.c \
+	$(SRC_DIR)/navdb_cycle.c \
+	$(SRC_DIR)/navdb_navaid.c \
+	$(SRC_DIR)/navdb_int.c \
+	$(SRC_DIR)/navdb_awy.c \
+	$(SRC_DIR)/navdb_apt.c \
+	$(SRC_DIR)/navdb_proc.c \
+	$(SRC_DIR)/navdb_msa.c \
+	$(SRC_DIR)/navdb_fpl.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(LIB_SRCS))
 

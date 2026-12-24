@@ -57,7 +57,7 @@ help:
 	@echo Top-level targets:
 	@echo   all      Build platform shared lib (DLL on Windows, .so on POSIX) and static lib
 	@echo   dll      Build Windows DLL (lib/libnavdb.dll + lib/libnavdb_def.def)
-	@echo   so       Build POSIX/Linux shared library (lib/libnavdb.so.0.0.0.1)
+	@echo   so       Build POSIX/Linux shared library (lib/libnavdb.so.1.0.0.0)
 	@echo   static   Build static library (lib/libnavdb_static.a)
 	@echo   release  Build in release mode (-O2)
 	@echo   debug    Build in debug mode (-g3 -O0)

@@ -37,7 +37,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Retrieve the library version string (e.g. @c "0.0.0.1").
+ * @brief Retrieve the library version string (e.g. @c "1.0.0.0").
  *
  * When @p buff is @c NULL, returns a pointer to internal static storage.
  * When @p buff is non-@c NULL, copies the NUL-terminated version string into
@@ -78,8 +78,9 @@ const char EXPORT *libnavdb_getdescription(char *buff);
 /**
  * @brief Release all internal resources owned by @c libnavdb.
  *
- * Tears down all loaded @c libnavdb modules (starting with
- * navdb_cycle_shutdown() and every subsequently added database module).
+ * Tears down all loaded @c libnavdb modules (flight plan / regex cache, MSA,
+ * terminal procedures, airways, airports & comms, intersections, VOR/NDB
+ * navaids, AIRAC cycle info, and the shared core graph / global index).
  *
  * Safe to invoke even if no database files were loaded, and safe to call
  * multiple times (idempotent). Call navdb_shutdown() @b before calling

@@ -111,7 +111,7 @@ static int cycle_test(int argc, char *argv[])
            libnavdb_getversion(ver_buf),
            libnavdb_getdescription(desc_buf));
     CHECK_STR("libnavdb_getname()",       name_buf, "Libnavdb");
-    CHECK_STR("libnavdb_getversion()",    ver_buf,  "0.0.0.1");
+    CHECK_STR("libnavdb_getversion()",    ver_buf,  "1.0.0.0");
     CHECK_STR("libnavdb_getdescription()", desc_buf, "AIRAC Navigation Database Library");
 
     /* 1. Fallback before any load */

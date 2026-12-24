@@ -32,7 +32,7 @@
 
 static const char *libnavdb_name_str    = "Libnavdb";
 static const char *libnavdb_desc_str    = "AIRAC Navigation Database Library";
-static const char *libnavdb_version_str = "0.0.0.1";
+static const char *libnavdb_version_str = "1.0.0.0";
 
 const char EXPORT *libnavdb_getversion(char *buff)
 {
@@ -63,5 +63,13 @@ const char EXPORT *libnavdb_getname(char *buff)
 
 void EXPORT navdb_shutdown(void)
 {
+    navdb_fpl_shutdown();
+    navdb_msa_shutdown();
+    navdb_proc_shutdown();
+    navdb_awy_shutdown();
+    navdb_apt_shutdown();
+    navdb_int_shutdown();
+    navdb_nav_shutdown();
     navdb_cycle_shutdown();
+    navdb_core_shutdown();
 }

@@ -45,7 +45,15 @@ RC_OBJ = $(OBJ_DIR)/dll.res
 # Core libnavdb modules
 LIB_SRCS = \
 	$(SRC_DIR)/version.c \
-	$(SRC_DIR)/navdb_cycle.c
+	$(SRC_DIR)/navdb_core.c \
+	$(SRC_DIR)/navdb_cycle.c \
+	$(SRC_DIR)/navdb_navaid.c \
+	$(SRC_DIR)/navdb_int.c \
+	$(SRC_DIR)/navdb_awy.c \
+	$(SRC_DIR)/navdb_apt.c \
+	$(SRC_DIR)/navdb_proc.c \
+	$(SRC_DIR)/navdb_msa.c \
+	$(SRC_DIR)/navdb_fpl.c
 
 DLL_SRCS = $(SRC_DIR)/dllmain.c $(LIB_SRCS)
 OBJS     = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(DLL_SRCS))
